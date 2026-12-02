@@ -40,6 +40,13 @@ jobs:
           python3 scripts/test-publish-dry-run.py
           python3 scripts/test-release-workflow.py
 
+  readme:
+    name: README template
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
+      - run: python3 scripts/check-readme.py
+
   test:
     name: Test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}

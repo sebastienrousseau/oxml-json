@@ -1,63 +1,84 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
+<p align="center">
+  <img src="https://oxmllib.com/assets/logo.svg" alt="oxml-json logo" width="128" />
+</p>
+
 <h1 align="center">oxml-json</h1>
 
 <p align="center">
-  A small JSON value, parser and serialiser for the oxml suite's
-  JSON-RPC crates.
+  A small JSON value, parser and serialiser with no dependencies, for the oxml family's JSON-RPC transport.
 </p>
 
 <p align="center">
-  <a href="https://github.com/sebastienrousseau/oxml-json/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-json/ci.yml?style=for-the-badge&logo=github" alt="Build" /></a>
-  <a href="https://crates.io/crates/oxml-json"><img src="https://img.shields.io/crates/v/oxml-json.svg?style=for-the-badge&color=fc8d62&logo=rust" alt="Crates.io" /></a>
-  <a href="https://docs.rs/oxml-json"><img src="https://img.shields.io/badge/docs.rs-oxml--json-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs" alt="Docs.rs" /></a>
-  <a href="https://lib.rs/crates/oxml-json"><img src="https://img.shields.io/badge/lib.rs-oxml--json-orange.svg?style=for-the-badge" alt="lib.rs" /></a>
-  <a href="https://github.com/sebastienrousseau/oxml-json/actions/workflows/scorecard.yml"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-json/scorecard.yml?style=for-the-badge&label=Scorecard%20scan&logo=openssf" alt="Scorecard scan workflow status" /></a>
-  <a href="https://www.bestpractices.dev/projects/14359"><img src="https://img.shields.io/cii/level/14359?style=for-the-badge&label=OpenSSF%20Best%20Practices&logo=openssf" alt="OpenSSF Best Practices" /></a>
+  <a href="https://github.com/sebastienrousseau/oxml-json/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-json/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
+  <a href="https://crates.io/crates/oxml-json"><img src="https://img.shields.io/crates/v/oxml-json.svg?style=for-the-badge&color=fc8d62&logo=rust" alt="Registry" height="28" /></a>
+  <a href="https://docs.rs/oxml-json"><img src="https://img.shields.io/badge/docs.rs-oxml--json-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs" alt="Docs" height="28" /></a>
+  <a href="https://github.com/sebastienrousseau/oxml-json/actions/workflows/scorecard.yml"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-json/scorecard.yml?style=for-the-badge&label=Scorecard%20scan&logo=openssf" alt="Scorecard scan workflow status" height="28" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
+  <a href="https://github.com/sebastienrousseau/oxml-json/blob/main/doc/POLICIES.md"><img src="https://img.shields.io/badge/MSRV-1.89.0-93450a.svg?style=for-the-badge&logo=rust" alt="MSRV 1.89.0" height="28" /></a>
 </p>
 
 <p align="center">
-  <img src=".github/demo.gif" alt="oxml-json Demo" width="100%" />
+  <img src="https://raw.githubusercontent.com/sebastienrousseau/oxml-json/main/.github/demo.gif" alt="cargo run --example parse_and_build: oxml-json reading a JSON-RPC request and writing its reply" width="100%" />
 </p>
 
 ---
 
-## Why this exists
+## Contents
 
-Two crates in the [oxml](https://github.com/sebastienrousseau/oxml)
-suite speak JSON-RPC: `oxml-mcp` over the Model Context Protocol, and
-`oxml-lsp` over the Language Server Protocol. For a while each carried
-its own copy of this file, because neither could reach the other's
-private module.
+**Getting started**
 
-A copy is fine until it is not. A defect fixed in one would not have
-reached the other, and nothing would have noticed — the failure mode
-this suite keeps finding elsewhere. It lives here instead. The LSP transport uses this crate; the MCP
-server now uses its SDK's JSON stack.
+- [Install](#install): Cargo
+- [Requirements](#requirements): toolchain floor, platforms
+- [Quick Start](#quick-start): parse a JSON-RPC request and build a reply
 
-**The extraction was worth it immediately.** Moving the fuzz target
-here came with a stronger assertion — that anything which parses must
-survive a round trip — and it found a defect within ninety seconds that
-had been in both copies: `1e999` is grammatically valid JSON, parses to
-infinity, and infinity has no JSON representation, so serialising it
-produced output that would not parse. It is now refused, because
-writing `null` instead would silently change the value.
+**The oxml-json ecosystem**
 
-## Scope
+- [The oxml-json ecosystem](#the-oxml-json-ecosystem): oxml, oxml-cli, oxml-lsp, oxml-mcp, oxml-wasm, xmlschema and this crate
 
-JSON-RPC messages are small and their shapes are fixed, so this
-implements what those protocols need rather than everything the grammar
-allows. It is not a general-purpose JSON library and does not try to
-be. **If you want `serde`, use `serde`** — it is better at this, and
-this crate exists to avoid a dependency in a specific place, not to
-compete.
+**Library reference**
+
+- [Capabilities at a glance](#capabilities-at-a-glance): the current surface by theme
+- [Ecosystem comparison](#ecosystem-comparison): short matrix; full table at [`doc/COMPARISON.md`](doc/COMPARISON.md)
+- [Benchmarks](#benchmarks): headline numbers; full table at [`doc/BENCHMARKS.md`](doc/BENCHMARKS.md)
+- [Features](#features): module-level capability list
+- [Configuration](#configuration): core options
+- [Examples](#examples): runnable example index
+
+**Operational**
+
+- [When not to use oxml-json](#when-not-to-use-oxml-json): limitations
+- [Development](#development): make targets, fuzzing, CI
+- [Security](#security): guarantees and compliance
+- [Documentation](#documentation): all reference docs
+- [Stability guarantees](#stability-guarantees): SemVer axis, output stability, minimum toolchain discipline
+- [License](#license)
+
+---
 
 ## Install
+
+### As a Rust library
 
 ```toml
 [dependencies]
 oxml-json = "0.0.13"
 ```
+
+The crate has no dependencies, so this adds one package to your
+lockfile.
+
+---
+
+## Requirements
+
+- Rust 1.89.0 or newer (the MSRV, built in CI). Development uses the
+  exact toolchain in `rust-toolchain.toml`, 1.98.0.
+- Any platform the Rust standard library supports. CI tests Linux,
+  macOS and Windows.
+
+---
 
 ## Quick Start
 
@@ -74,38 +95,194 @@ let reply = Json::object(vec![
 assert_eq!(reply.to_json(), r#"{"id":1,"jsonrpc":"2.0"}"#);
 ```
 
-Object keys come back out in sorted order, which makes serialised
-output comparable in a test without parsing it again.
+`parse` reads a string into a `Json` value or returns a description of
+the first problem. `to_json` writes it back. Object keys come out in
+sorted order, so serialised output can be compared in a test without
+parsing it again.
 
-## Numbers
+---
 
-This implementation stores numbers as `f64`. JSON itself does not
-require that representation. An integer beyond 2<sup>53</sup> may
-lose precision. Do not use this representation for identifiers that
-require exact integers beyond that range. A
-literal outside `f64`'s range is **refused** rather than rounded to
-infinity.
+## The oxml-json ecosystem
+
+oxml-json is one member of the [oxml](https://github.com/sebastienrousseau/oxml)
+family, and every member ships the same version number. Two members
+speak JSON-RPC; for a while each carried its own copy of this parser,
+and a fix in one would not have reached the other. It lives here
+instead. The LSP transport uses it; the MCP server now uses its SDK's
+JSON stack.
+
+| Component | Purpose | Use case |
+| :--- | :--- | :--- |
+| [oxml](https://github.com/sebastienrousseau/oxml) | XML parser, tree and XPath 1.0 | Parse and query XML |
+| [oxml-cli](https://github.com/sebastienrousseau/oxml-cli) | Command-line querying and formatting | XML from a shell |
+| [oxml-lsp](https://github.com/sebastienrousseau/oxml-lsp) | XML analysis and linting | Editor diagnostics; uses this crate |
+| [oxml-mcp](https://github.com/sebastienrousseau/oxml-mcp) | Model Context Protocol server | XML tools for agents |
+| [oxml-wasm](https://github.com/sebastienrousseau/oxml-wasm) | WebAssembly bindings | XML in the browser |
+| [xmlschema](https://github.com/sebastienrousseau/xmlschema) | XSD validation | Validate documents against a schema |
+| **oxml-json** | JSON value, parser, serialiser | JSON-RPC messages without a dependency |
+
+---
+
+## Capabilities at a glance
+
+| Area | Capability | Status |
+| :--- | :--- | :--- |
+| Parsing | JSON text into a `Json` value | Available |
+| Parsing | Every standard escape, surrogate pairs | Available |
+| Limits | 16 MiB source, 256 nested containers | Always on |
+| Numbers | `f64`; out-of-range literals refused | Available |
+| Writing | Deterministic output, sorted object keys | Available |
+| Access | `get` and `as_str` chains without type checks | Available |
+| Streaming | Incremental reading | Not implemented |
+| Borrowed parsing | Strings borrowed from the input | Not implemented |
+
+---
+
+## Ecosystem comparison
+
+The comparison that matters is with `serde_json`, and for most uses
+`serde_json` is the better choice. oxml-json gives up features in
+exchange for having nothing to audit.
+
+| Project | Runtime dependencies | Typed (de)serialisation | Number model |
+| :--- | :---: | :---: | :---: |
+| **oxml-json** | none | no | `f64` |
+| serde_json | `serde` and others | yes | integer and float |
+
+See [`doc/COMPARISON.md`](doc/COMPARISON.md) for the evidence and complete matrix.
+
+---
+
+## Benchmarks
+
+`benches/parse.rs` times `parse` and `to_json` on the message shapes
+this crate handles. Fastest of 200 runs, Rust 1.98.0, release profile.
+
+| Scenario | Result | Environment |
+| :--- | ---: | :--- |
+| `parse` an MCP request (189 bytes) | 1.625 µs | Apple A18 Pro, macOS |
+| `parse` a `tools/list` reply (1,557 bytes) | 10.125 µs | Apple A18 Pro, macOS |
+| `to_json` a `tools/list` reply | 3.375 µs | Apple A18 Pro, macOS |
+
+See [`doc/BENCHMARKS.md`](doc/BENCHMARKS.md) for methodology and full results.
+
+---
+
+## Features
+
+The crate has no Cargo features. Its whole surface is in `src/lib.rs`:
+
+- `parse(&str) -> Result<Json, String>`: parse JSON text, refusing
+  malformed input rather than guessing at it.
+- `Json`: `Null`, `Bool`, `Number(f64)`, `String`, `Array`, `Object`
+  (a `BTreeMap`, so output is deterministic).
+- `Json::object`, `Json::str`: build values.
+- `Json::get`, `Json::as_str`: read values; both return `None` rather
+  than panic on the wrong type.
+- `Json::to_json`: serialise.
+
+---
+
+## Configuration
+
+There is nothing to configure. The source limit (16 MiB) and nesting
+limit (256 arrays and objects) are fixed: both protocols this serves
+carry untrusted input, and a limit a caller can switch off is one
+somebody will.
+
+---
+
+## Examples
+
+| Example | What it shows | Run |
+| :--- | :--- | :--- |
+| `parse_and_build` | Read a JSON-RPC request and build its reply | `cargo run --example parse_and_build` |
+
+CI runs every example, and `scripts/check-example-coverage.py` fails if
+a public function is not executed by one.
+
+---
+
+## When not to use oxml-json
+
+- **You want `serde`.** Use `serde_json`. This crate has no derive
+  support and is not going to grow one.
+- **You need exact integers beyond 2^53.** Numbers are `f64`, and
+  identifiers or amounts that large lose precision.
+- **Your documents are large.** `parse` refuses sources over 16 MiB and
+  builds the whole value in memory; there is no streaming reader.
+- **You need JSON extensions.** Comments, trailing commas and `NaN` are
+  refused, not accepted.
+- **Duplicate keys carry meaning.** The last value wins. Do not pair
+  this with a verifier that reads duplicates differently.
+
+---
 
 ## Development
 
 ```bash
-./scripts/gate.sh
+./scripts/gate.sh                  # everything CI runs, fastest failure first
+make all                           # fmt, check, clippy, test
+cargo bench --bench parse          # the timings in doc/BENCHMARKS.md
+cargo +nightly fuzz run parse      # the round-trip fuzz target
+python3 scripts/check-readme.py    # this README against the template
 ```
 
-Everything CI runs: format, clippy, tests, rustdoc, the
-`#![forbid(unsafe_code)]` check, the example, a 95% coverage floor and
-an MSRV build. Fuzzing runs in CI on every pull request.
+`scripts/gate.sh` runs format, clippy, tests, rustdoc, the
+`#![forbid(unsafe_code)]` check, the example, a 95% line-coverage
+floor, the documented-figures check, this README check and an MSRV
+build. CI runs the tests on Linux, macOS and Windows, plus branch
+coverage, a DCO check and five minutes of fuzzing on every pull
+request.
+
+---
 
 ## Security
 
-Scorecard scans use a digest-pinned upstream image. Results are retained
-as CI artifacts and repository posture findings in GitHub code scanning,
-not published to Scorecard's public service. The badge shows workflow
-status, not a security score; a successful scan can still report findings.
+This crate parses untrusted input by design, so it is fuzzed on every
+pull request and refuses malformed input rather than guessing at it.
+Its own source forbids `unsafe`. The limits above bound what one call
+accepts; callers still need to bound transport buffering and
+concurrency.
 
-See [SECURITY.md](SECURITY.md). This crate parses untrusted input by
-design — both protocols carry it — so it is fuzzed continuously and
-refuses malformed input rather than guessing at it.
+Scorecard runs from a digest-pinned image. Results are kept as CI
+artifacts and as repository posture findings in GitHub code scanning,
+not published to Scorecard's public service, so the badge shows the
+scan workflow's status, not a score. A successful scan can still
+report findings.
+
+Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
+
+---
+
+## Documentation
+
+- [API reference on docs.rs](https://docs.rs/oxml-json)
+- [Architecture](doc/ARCHITECTURE.md)
+- [Testing](doc/TESTING.md)
+- [Assurance case](doc/ASSURANCE-CASE.md)
+- [Benchmarks](doc/BENCHMARKS.md)
+- [Comparison](doc/COMPARISON.md)
+- [Policies: versioning, MSRV, dependencies](doc/POLICIES.md)
+- [Roadmap](doc/ROADMAP.md)
+- [Changelog](CHANGELOG.md)
+- [Release notes](doc/release-notes/)
+
+---
+
+## Stability guarantees
+
+- **SemVer axis.** The crate is pre-1.0 and versions move by `0.0.1`.
+  Any release may change the public API; the CHANGELOG says when one
+  does.
+- **Output stability.** For a given `Json` value, `to_json` output is
+  deterministic: keys sorted, integral numbers below 10^15 written
+  without a fraction. A change to either is a CHANGELOG entry.
+- **Minimum toolchain.** Rust 1.89.0, built in CI. Raising it is
+  announced in the CHANGELOG of the release that does it. See
+  [`doc/POLICIES.md`](doc/POLICIES.md).
+
+---
 
 ## License
 
