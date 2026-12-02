@@ -25,6 +25,12 @@ suite ships the same version number.
 - **New documents.** `doc/ARCHITECTURE.md`, `doc/BENCHMARKS.md`,
   `doc/COMPARISON.md` and `doc/POLICIES.md`, and issue forms and a pull
   request template under `.github/`.
+- **Complexity ratchet.** `scripts/check-complexity.py`, ported from
+  oxml, measures every function with `rust-code-analysis-cli` 0.0.25
+  against cyclomatic 10, cognitive 15, Halstead difficulty 30 and 60
+  lines. `complexity-baseline.tsv` records the two existing offenders,
+  `Json::write` and `Parser::object`; a new or worse one fails the
+  `complexity` CI job, `scripts/gate.sh` and `make complexity`.
 - **CI action updates.** `github/codeql-action` to v4.39.3,
   `EmbarkStudios/cargo-deny-action` to v2.1.4 and
   `taiki-e/install-action` to v2.90.8 (Dependabot #40, #45, #46).

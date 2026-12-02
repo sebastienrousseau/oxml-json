@@ -88,6 +88,10 @@ step "examples cover the API" python3 scripts/check-example-coverage.py
 
 step "package claims" python3 scripts/check-package.py
 
+# Per-function complexity against the committed baseline: a new
+# offender, or a baselined one that got worse, fails.
+step "complexity ratchet" python3 scripts/check-complexity.py
+
 step "MSRV $MSRV" cargo "+$MSRV" check --all-features
 
 echo
