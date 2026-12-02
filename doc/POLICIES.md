@@ -20,7 +20,9 @@ only when the family's shared floor moves.
 
 None at runtime, and that is the reason this crate exists. Adding one
 would defeat it. The fuzz harness has its own lockfile and is not
-published.
+published. A new development or CI dependency of any kind needs the
+maintainer's explicit approval, recorded in [`adr/`](adr/index.md)
+(markdownlint-cli2, a CI-only tool, is the first).
 
 ## Security fixes
 
