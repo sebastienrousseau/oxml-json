@@ -3,7 +3,7 @@
 
 CARGO ?= cargo
 
-.PHONY: all check clippy test fmt doc docs docs-serve gate demo clean complexity
+.PHONY: all check clippy test fmt doc docs docs-serve gate demo clean complexity markdown
 
 all: fmt check clippy test
 
@@ -25,6 +25,9 @@ doc:
 
 complexity: ## Per-function complexity against complexity-baseline.tsv
 	python3 scripts/check-complexity.py
+
+markdown: ## Markdown lint (markdownlint-cli2, as CI runs it)
+	npx --yes markdownlint-cli2@0.24.2
 
 demo: ## Generate terminal demo GIF using VHS
 	vhs .github/demo.tape

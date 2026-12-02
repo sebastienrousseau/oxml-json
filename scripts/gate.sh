@@ -57,6 +57,8 @@ step "Scorecard policy" python3 scripts/test-scorecard-policy.py
 # The README follows the portfolio template: headings in order, no
 # unresolved placeholders (AGENTS.md §7.3).
 step "README template" python3 scripts/check-readme.py
+# The version the CI action bundles (see the `markdown` job in ci.yml).
+step "Markdown lint" npx --yes markdownlint-cli2@0.24.2
 step "no tracked build dir" bash -c '! git ls-files | grep -qx target'
 step "fmt"            cargo "+$TOOLCHAIN" fmt --all --check
 step "clippy"         cargo "+$TOOLCHAIN" clippy --all-targets --all-features -- -D warnings
