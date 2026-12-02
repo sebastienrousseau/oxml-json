@@ -24,7 +24,7 @@
 //! # Numbers
 //!
 //! This implementation stores numbers as `f64`; JSON itself does not
-//! require that representation. An integer beyond 2^53 does
+//! require that representation. An integer beyond 2^53
 //! may lose precision. Callers requiring larger exact integers must use a
 //! different representation. The LSP transport uses this crate; MCP uses
 //! its SDK's JSON implementation.
