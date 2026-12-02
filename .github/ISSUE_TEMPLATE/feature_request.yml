@@ -1,0 +1,15 @@
+name: Feature request
+description: Something a JSON-RPC transport needs from this crate and does not get.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to do
+      description: The task, not the API you imagine for it. This crate stays small on purpose; see "When not to use oxml-json" in the README.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do today instead
