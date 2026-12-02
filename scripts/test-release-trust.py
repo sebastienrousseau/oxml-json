@@ -50,7 +50,7 @@ class ReleaseTrust(unittest.TestCase):
         block = self.workflow.split(marker, 1)[1].split("\n      - ", 1)[0]
         script = textwrap.dedent(block.split("run: |\n", 1)[1])
         env = dict(os.environ, GIT_CONFIG_NOSYSTEM="1",
-                   GIT_CONFIG_GLOBAL=os.devnull, GITHUB_REF_NAME="v0.0.17")
+                   GIT_CONFIG_GLOBAL=os.devnull, GITHUB_REF_NAME="v0.0.18")
         with tempfile.TemporaryDirectory() as folder:
             fixture = Path(folder)
             run(["git", "init", "-q", "."], fixture, env)
@@ -71,24 +71,24 @@ class ReleaseTrust(unittest.TestCase):
                 + (fixture / (key + ".pub")).read_text().strip() + "\n"
                 for key in ("trusted", "trusted_ecdsa")))
             cases = [
-                (["-s", "-m", self.crate + " v0.0.17"], True),
-                (["-s", "-m", "wrong v0.0.17"], False),
-                (["-a", "-m", self.crate + " v0.0.17"], False),
+                (["-s", "-m", self.crate + " v0.0.18"], True),
+                (["-s", "-m", "wrong v0.0.18"], False),
+                (["-a", "-m", self.crate + " v0.0.18"], False),
                 ([], False),
                 # An ECDSA signer, the Secretive key type, verifies too.
                 (["-s", "-u", str(fixture / "trusted_ecdsa"),
-                  "-m", self.crate + " v0.0.17"], True),
+                  "-m", self.crate + " v0.0.18"], True),
                 (["-s", "-u", str(fixture / "untrusted"),
-                  "-m", self.crate + " v0.0.17"], False),
+                  "-m", self.crate + " v0.0.18"], False),
             ]
             for args, accepted in cases:
                 with self.subTest(args=args):
-                    run(["git", "tag", *args, "v0.0.17"], fixture, env)
+                    run(["git", "tag", *args, "v0.0.18"], fixture, env)
                     result = subprocess.run(["bash", "-euo", "pipefail", "-c", script],
                                             cwd=fixture, env=env, text=True,
                                             capture_output=True, timeout=30)
                     self.assertEqual(result.returncode == 0, accepted, result.stderr)
-                    run(["git", "tag", "-d", "v0.0.17"], fixture, env)
+                    run(["git", "tag", "-d", "v0.0.18"], fixture, env)
 
 
 if __name__ == "__main__":
