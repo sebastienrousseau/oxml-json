@@ -8,6 +8,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Every member of the [oxml](https://github.com/sebastienrousseau/oxml)
 suite ships the same version number.
 
+## [0.0.17] - 2026-12-02
+
+### Changed
+
+- **Family resynchronised at 0.0.17.** The oxml family had drifted to
+  four different versions (0.0.13 to 0.0.16). Every member now ships
+  0.0.17, so this crate moves from 0.0.13 to 0.0.17; versions 0.0.14
+  to 0.0.16 of oxml-json were never published and will not be.
+- **README follows the portfolio template.** The README now has the
+  template's sections in order, including Requirements, Stability
+  guarantees and When not to use, with benchmark figures measured on
+  this release. `scripts/check-readme.py` checks the heading order and
+  rejects unresolved placeholders, in `scripts/gate.sh` and in a new
+  `readme` CI job.
+- **New documents.** `doc/ARCHITECTURE.md`, `doc/BENCHMARKS.md`,
+  `doc/COMPARISON.md` and `doc/POLICIES.md`, and issue forms and a pull
+  request template under `.github/`.
+- **CI action updates.** `github/codeql-action` to v4.39.3,
+  `EmbarkStudios/cargo-deny-action` to v2.1.4 and
+  `taiki-e/install-action` to v2.90.8 (Dependabot #40, #45, #46).
+
+### Fixed
+
+- **Action pin tests no longer break on every Dependabot bump.**
+  `test-fuzz-license-policy.py` and `test-scorecard-policy.py` compared
+  pins to one hardcoded SHA; they now require a full 40-character SHA
+  pin instead.
+- **Crate docs.** The Numbers section read "An integer beyond 2^53 does
+  may lose precision".
+
 ## [0.0.13] - 2026-10-31
 
 ### Security
