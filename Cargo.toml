@@ -10,7 +10,7 @@ documentation = "https://docs.rs/oxml-json"
 readme = "README.md"
 keywords = ["json", "json-rpc", "parser", "lsp", "mcp"]
 categories = ["parser-implementations", "encoding"]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 
 # What reaches crates.io.
 #
