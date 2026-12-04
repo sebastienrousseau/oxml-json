@@ -42,6 +42,19 @@ A parser that accepts input and then serialises it into something it
 cannot read back is broken even though nothing crashed, and that is
 the failure a panic-only target misses.
 
+ClusterFuzzLite fuzzes the code each pull request changes for five
+minutes (`.github/workflows/fuzz.yml`). It builds the same targets from
+`.clusterfuzzlite/`, starting from the tracked seeds. The gate replays
+every tracked seed without the fuzzer or a nightly compiler, so a
+regression fails locally too:
+
+```bash
+make fuzz-replay
+```
+
+A crash input goes into `fuzz/seeds/<target>/` with its fix, and the
+replay keeps checking it from then on.
+
 ## Running everything
 
 ```bash
