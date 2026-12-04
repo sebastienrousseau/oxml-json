@@ -40,3 +40,9 @@ updates:
       # Changing the toolchain is a deliberate decision made in one
       # place, not a dependency bump.
       - dependency-name: dtolnay/rust-toolchain
+
+  # ClusterFuzzLite's build image, pinned by digest (AGENTS.md 6.1).
+  - package-ecosystem: docker
+    directory: "/.clusterfuzzlite"
+    schedule:
+      interval: weekly
