@@ -20,6 +20,18 @@ suite ships the same version number.
   the stable toolchain, without cargo-fuzz, so an input that once
   found a bug stays checked.
 
+### Changed
+
+- The ClusterFuzzLite base image moves to its current digest.
+
+### Fixed
+
+- **Provenance assets carry the version.** The release workflow named
+  them from an output this workflow does not have, which is empty; it
+  now takes the version from the tag, as the steps around it do. The
+  test that missed it sets `GITHUB_REF_NAME` as Actions does, so an
+  unresolved expression now fails it.
+
 ## [0.0.19] - 2026-12-03
 
 ### Changed
