@@ -29,7 +29,7 @@ MSRV="${OXML_JSON_MSRV:-1.89.0}"
 # it.
 export RUSTFLAGS="${RUSTFLAGS:--D warnings}"
 FAILED=()
-LOG="$(mktemp -t oxml-json-gate)"
+LOG="$(mktemp "${TMPDIR:-/tmp}/oxml-json-gate.XXXXXX")"
 trap 'rm -f "$LOG"' EXIT
 
 step() {
