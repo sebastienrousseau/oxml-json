@@ -63,7 +63,7 @@
 
 ```toml
 [dependencies]
-oxml-json = "0.0.20"
+oxml-json = "0.0.21"
 ```
 
 The crate has no dependencies, so this adds one package to your

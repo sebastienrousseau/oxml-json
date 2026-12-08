@@ -10,6 +10,8 @@ suite ships the same version number.
 
 ## [Unreleased]
 
+## [0.0.21] - 2026-12-08
+
 ### Added
 
 - **Repository files for contributors and verifiers:** `AGENTS.md`,
@@ -29,7 +31,7 @@ suite ships the same version number.
   (`SHA256:6ikFVl77+EMgfPWWJIlHX5RFh3JMONgPABu/dT6nir8`), and every
   entry names the GitHub noreply address. Earlier tags still verify.
 
-## [0.0.20] - Unreleased
+## [0.0.20] - 2026-12-05
 
 ### Added
 
