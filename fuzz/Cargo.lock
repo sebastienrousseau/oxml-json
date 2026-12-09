@@ -71,11 +71,11 @@ dependencies = [
 
 [[package]]
 name = "oxml-json"
-version = "0.0.21"
+version = "0.0.22"
 
 [[package]]
 name = "oxml-json-fuzz"
-version = "0.0.21"
+version = "0.0.22"
 dependencies = [
  "libfuzzer-sys",
  "oxml-json",
