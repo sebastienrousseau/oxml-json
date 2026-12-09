@@ -10,6 +10,13 @@ suite ships the same version number.
 
 ## [Unreleased]
 
+## [0.0.22] - 2026-12-09
+
+### Changed
+
+- Ships at 0.0.22 with the rest of the oxml family. This crate has no
+  oxml dependency, so nothing in it changes.
+
 ## [0.0.21] - 2026-12-08
 
 ### Added
