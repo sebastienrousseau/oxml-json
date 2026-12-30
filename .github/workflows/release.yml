@@ -133,13 +133,13 @@ jobs:
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
           toolchain: 1.98.0
-      - uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2.90.17
+      - uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
         with:
           tool: cargo-cyclonedx@0.5.10
 
       - name: Release notes must exist
         run: |
-          notes="doc/release-notes/${GITHUB_REF_NAME#v}.md"
+          notes="docs/release-notes/${GITHUB_REF_NAME#v}.md"
           [ -f "$notes" ] || { echo "::error::$notes is missing"; exit 1; }
           grep -q '^## Highlights' "$notes" \
             || { echo "::error::$notes has no '## Highlights' section"; exit 1; }
@@ -186,7 +186,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           v="${GITHUB_REF_NAME#v}"
-          notes="doc/release-notes/$v.md"
+          notes="docs/release-notes/$v.md"
           prev="$(git tag --sort=-v:refname | grep -v "^$GITHUB_REF_NAME$" | head -1)"
           {
             awk '/^## Highlights/{printing=1} printing && /^## / && !/^## Highlights/{exit} printing{print}' "$notes"

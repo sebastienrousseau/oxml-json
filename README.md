@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://oxmllib.com/assets/logo.svg" alt="oxml-json logo" width="128" />
+  <img src="https://cloudcdn.pro/oxml/v1/logos/oxml.svg" alt="oxml-json logo" width="128" />
 </p>
 
 <h1 align="center">oxml-json</h1>
@@ -16,11 +16,11 @@
   <a href="https://docs.rs/oxml-json"><img src="https://img.shields.io/badge/docs.rs-oxml--json-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/oxml-json"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/oxml-json?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
-  <a href="https://github.com/sebastienrousseau/oxml-json/blob/main/doc/POLICIES.md"><img src="https://img.shields.io/badge/MSRV-1.89.0-93450a.svg?style=for-the-badge&logo=rust" alt="MSRV 1.89.0" height="28" /></a>
+  <a href="https://github.com/sebastienrousseau/oxml-json/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/MSRV-1.89.0-93450a.svg?style=for-the-badge&logo=rust" alt="MSRV 1.89.0" height="28" /></a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/oxml-json/main/.github/demo.gif" alt="cargo run --example parse_and_build: oxml-json reading a JSON-RPC request and writing its reply" width="100%" />
+  <img src="https://cloudcdn.pro/oxml-json/v1/images/demo-0.0.22.gif" alt="cargo run --example parse_and_build: oxml-json reading a JSON-RPC request and writing its reply" width="100%" />
 </p>
 
 ---
@@ -40,8 +40,8 @@
 **Library reference**
 
 - [Capabilities at a glance](#capabilities-at-a-glance): the current surface by theme
-- [Ecosystem comparison](#ecosystem-comparison): short matrix; full table at [`doc/COMPARISON.md`](doc/COMPARISON.md)
-- [Benchmarks](#benchmarks): headline numbers; full table at [`doc/BENCHMARKS.md`](doc/BENCHMARKS.md)
+- [Ecosystem comparison](#ecosystem-comparison): short matrix; full table at [`docs/COMPARISON.md`](docs/COMPARISON.md)
+- [Benchmarks](#benchmarks): headline numbers; full table at [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)
 - [Features](#features): module-level capability list
 - [Configuration](#configuration): core options
 - [Examples](#examples): runnable example index
@@ -69,6 +69,9 @@ oxml-json = "0.0.22"
 The crate has no dependencies, so this adds one package to your
 lockfile.
 
+[Repology](https://repology.org/project/rust:oxml-json/versions) tracks which
+distributions ship oxml-json.
+
 ---
 
 ## Requirements
@@ -77,6 +80,16 @@ lockfile.
   exact toolchain in `rust-toolchain.toml`, 1.98.0.
 - Any platform the Rust standard library supports. CI tests Linux,
   macOS and Windows.
+
+Which Rust version does what:
+
+| Toolchain | Version | Used for |
+| :--- | :--- | :--- |
+| Minimum | 1.89.0 (`rust-version` in `Cargo.toml`) | The oldest that builds this crate; the MSRV job in CI builds on exactly it |
+| Development | 1.98.0 (`rust-toolchain.toml`) | Every other check, in CI and in `scripts/gate.sh` |
+| Nightly | 2026-10-13 | Fuzzing and branch coverage only; never needed to build |
+
+Raising the minimum is a breaking change and is listed in the CHANGELOG.
 
 ---
 
@@ -149,7 +162,7 @@ exchange for having nothing to audit.
 | **oxml-json** | none | no | `f64` |
 | serde_json | `serde` and others | yes | integer and float |
 
-See [`doc/COMPARISON.md`](doc/COMPARISON.md) for the evidence and complete matrix.
+See [`docs/COMPARISON.md`](docs/COMPARISON.md) for the evidence and complete matrix.
 
 ---
 
@@ -164,7 +177,7 @@ this crate handles. Fastest of 200 runs, Rust 1.98.0, release profile.
 | `parse` a `tools/list` reply (1,557 bytes) | 10.125 µs | Apple A18 Pro, macOS |
 | `to_json` a `tools/list` reply | 3.375 µs | Apple A18 Pro, macOS |
 
-See [`doc/BENCHMARKS.md`](doc/BENCHMARKS.md) for methodology and full results.
+See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for methodology and full results.
 
 ---
 
@@ -223,7 +236,7 @@ a public function is not executed by one.
 ```bash
 ./scripts/gate.sh                  # everything CI runs, fastest failure first
 make all                           # fmt, check, clippy, test
-cargo bench --bench parse          # the timings in doc/BENCHMARKS.md
+cargo bench --bench parse          # the timings in docs/BENCHMARKS.md
 cargo +nightly fuzz run parse      # the round-trip fuzz target
 python3 scripts/check-readme.py    # this README against the template
 ```
@@ -257,15 +270,20 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 ## Documentation
 
 - [API reference on docs.rs](https://docs.rs/oxml-json)
-- [Architecture](doc/ARCHITECTURE.md)
-- [Testing](doc/TESTING.md)
-- [Assurance case](doc/ASSURANCE-CASE.md)
-- [Benchmarks](doc/BENCHMARKS.md)
-- [Comparison](doc/COMPARISON.md)
-- [Policies: versioning, MSRV, dependencies](doc/POLICIES.md)
-- [Roadmap](doc/ROADMAP.md)
+- [User guide](https://oxmllib.com/json/): the JSON chapter of the oxml
+  family manual at oxmllib.com
+- [Architecture](docs/ARCHITECTURE.md)
+- [Testing](docs/TESTING.md)
+- [Assurance case](docs/ASSURANCE-CASE.md)
+- [Benchmarks](docs/BENCHMARKS.md)
+- [Comparison](docs/COMPARISON.md)
+- [Policies: versioning, MSRV, dependencies](docs/POLICIES.md)
+- [Roadmap](docs/ROADMAP.md)
 - [Changelog](CHANGELOG.md)
-- [Release notes](doc/release-notes/)
+- [Release notes](docs/release-notes/)
+- [Dependencies](https://github.com/sebastienrousseau/oxml-json/blob/main/docs/DEPENDENCIES.md): what each one is for
+- [Migration](https://github.com/sebastienrousseau/oxml-json/blob/main/docs/MIGRATION-FROM-SERDE-JSON.md)
+- [Implementation plan](https://github.com/sebastienrousseau/oxml/blob/main/docs/IMPLEMENTATION-PLAN.md): one plan for the oxml family
 
 ---
 
@@ -279,7 +297,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
   without a fraction. A change to either is a CHANGELOG entry.
 - **Minimum toolchain.** Rust 1.89.0, built in CI. Raising it is
   announced in the CHANGELOG of the release that does it. See
-  [`doc/POLICIES.md`](doc/POLICIES.md).
+  [`docs/POLICIES.md`](docs/POLICIES.md).
 
 ---
 

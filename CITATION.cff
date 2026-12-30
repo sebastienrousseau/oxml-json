@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use oxml-json in research, please cite it as below."
+title: "oxml-json: a small JSON parser and serialiser with no dependencies"
+type: software
+authors:
+  - family-names: Rousseau
+    given-names: Sebastien
+    email: sebastienrousseau@users.noreply.github.com
+repository-code: "https://github.com/sebastienrousseau/oxml-json"
+url: "https://oxmllib.com"
+license: "MIT OR Apache-2.0"

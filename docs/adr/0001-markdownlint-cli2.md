@@ -9,7 +9,7 @@
 ## Context
 
 The portfolio standard asks for CI docs-linting at L2 (category 8 of
-the compliance matrix). This repository's Markdown (README, `doc/`,
+the compliance matrix). This repository's Markdown (README, `docs/`,
 changelog, release notes) was checked only for the README's heading
 order, so a broken heading level or an unlabelled code fence would
 have gone unnoticed. The first run, over the 18 Markdown files then
