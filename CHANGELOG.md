@@ -10,6 +10,24 @@ suite ships the same version number.
 
 ## [Unreleased]
 
+### Added
+
+- CI checks that two builds give the same bytes, that no API break goes
+  unannounced, that the README's install and Quick Start run, that links
+  resolve, and that the development container builds and opens in under a
+  minute. `scripts/gate.sh` runs all but the container.
+- `scripts/dependency-gate.py`: the set of third-party crates, actions,
+  images and tools can only shrink.
+
+### Changed
+
+- **The documentation moved from `doc/` to `docs/`.** A link to a file
+  under `doc/` on GitHub needs the new path.
+- Updated `taiki-e/install-action` 2.91.10 and
+  `github/codeql-action` 4.39.7.
+- The README's images are served from cloudcdn.pro.
+- The README links the JSON chapter of the family manual.
+
 ## [0.0.22] - 2026-12-09
 
 ### Changed

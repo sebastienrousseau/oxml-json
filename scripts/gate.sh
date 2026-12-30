@@ -99,6 +99,15 @@ step "complexity ratchet" python3 scripts/check-complexity.py
 # SPDX header in every source file, licence texts in LICENSES/.
 step "SPDX headers"   python3 scripts/check-spdx.py
 
+# Relative links and anchors in every tracked Markdown file.
+step "doc links"      python3 scripts/check-doc-links.py
+# Third-party crates, actions, images and tools: the set only shrinks.
+step "dependency baseline" python3 scripts/dependency-gate.py
+# A break before 0.1.0 has to be announced in the CHANGELOG.
+step "API breakage"   env RUSTUP_TOOLCHAIN="$TOOLCHAIN" bash scripts/check-api.sh
+step "reproducible build" env RUSTUP_TOOLCHAIN="$TOOLCHAIN" bash scripts/reproducible.sh
+step "README snippets" env RUSTUP_TOOLCHAIN="$TOOLCHAIN" python3 scripts/test-readme-snippets.py
+
 step "MSRV $MSRV" cargo "+$MSRV" check --all-features
 
 echo

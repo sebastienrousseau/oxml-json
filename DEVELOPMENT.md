@@ -12,8 +12,9 @@ Everything CI checks can be run locally, and one script runs all of it.
 - Python 3 for the check scripts, Node for the Markdown lint, and
   `rust-code-analysis-cli 0.0.25` for the complexity ratchet.
 
-Or open the repository in the [dev container](.devcontainer/), which
-installs all of this.
+Or open the repository in the [dev container](.devcontainer/): the
+compilers and Node are in the image, and
+`bash .devcontainer/setup.sh` adds the tools only the gate needs.
 
 ## The gate
 
@@ -22,7 +23,7 @@ bash scripts/gate.sh
 ```
 
 It runs every check CI runs, stops at the first failure, and prints
-`all green` at the end. Its steps, in order: publish helper contract, release workflow contract, fuzz license policy, release trust contract, example coverage contract, Scorecard policy, README template, Markdown lint, no tracked build dir, fmt, clippy, tests, fuzz seed replay, rustdoc, forbid unsafe, examples, coverage 95%, published figures, examples cover the API, package claims, complexity ratchet, SPDX headers, MSRV MSRV.
+`all green` at the end. Its steps, in order: publish helper contract, release workflow contract, fuzz license policy, release trust contract, example coverage contract, Scorecard policy, README template, Markdown lint, no tracked build dir, fmt, clippy, tests, fuzz seed replay, rustdoc, forbid unsafe, examples, coverage 95%, published figures, examples cover the API, package claims, complexity ratchet, SPDX headers, doc links, dependency baseline, API breakage, reproducible build, README snippets, MSRV 1.89.0.
 
 ## Single checks
 
